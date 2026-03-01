@@ -1,679 +1,873 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quiz Ecossistemas - Desafio Ranqueado</title>
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome para ícones -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --primary-color: #2e7d32;
-            --secondary-color: #81c784;
-            --accent-color: #ffb74d;
-        }
-        
-        body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        
-        .quiz-container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        
-        .quiz-card {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-            overflow: hidden;
-            margin-top: 30px;
-        }
-        
-        .quiz-header {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            padding: 30px;
-            text-align: center;
-        }
-        
-        .quiz-header h1 {
-            font-size: 2.5rem;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
-        
-        .quiz-body {
-            padding: 30px;
-        }
-        
-        .question-text {
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 25px;
-        }
-        
-        .option-btn {
-            display: block;
-            width: 100%;
-            padding: 15px;
-            margin-bottom: 10px;
-            border: 2px solid #e0e0e0;
-            border-radius: 10px;
-            background: white;
-            text-align: left;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-        
-        .option-btn:hover:not(:disabled) {
-            background: #f5f5f5;
-            border-color: var(--primary-color);
-            transform: translateX(5px);
-        }
-        
-        .option-btn.selected {
-            background: var(--primary-color);
-            color: white;
-            border-color: var(--primary-color);
-        }
-        
-        .option-btn.correct {
-            background: #4caf50;
-            color: white;
-            border-color: #4caf50;
-        }
-        
-        .option-btn.wrong {
-            background: #f44336;
-            color: white;
-            border-color: #f44336;
-        }
-        
-        .timer-display {
-            font-size: 1.2rem;
-            color: #666;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-        
-        .progress {
-            height: 10px;
-            margin-bottom: 30px;
-        }
-        
-        .ranking-section {
-            background: #f8f9fa;
-            border-radius: 15px;
-            padding: 20px;
-            margin-top: 30px;
-        }
-        
-        .ranking-title {
-            color: var(--primary-color);
-            font-weight: bold;
-            margin-bottom: 20px;
-        }
-        
-        .ranking-item {
-            display: flex;
-            align-items: center;
-            padding: 10px;
-            border-bottom: 1px solid #dee2e6;
-            animation: slideIn 0.5s ease;
-        }
-        
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        .ranking-position {
-            width: 40px;
-            height: 40px;
-            background: var(--primary-color);
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            margin-right: 15px;
-        }
-        
-        .ranking-info {
-            flex: 1;
-        }
-        
-        .ranking-name {
-            font-weight: 600;
-            color: #333;
-        }
-        
-        .ranking-score {
-            color: var(--primary-color);
-            font-weight: bold;
-        }
-        
-        .medal-1 {
-            background: #ffd700;
-        }
-        
-        .medal-2 {
-            background: #c0c0c0;
-        }
-        
-        .medal-3 {
-            background: #cd7f32;
-        }
-        
-        .modal-content {
-            border-radius: 15px;
-        }
-        
-        .modal-header {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            border-radius: 15px 15px 0 0;
-        }
-        
-        .btn-primary {
-            background: var(--primary-color);
-            border: none;
-            padding: 12px 30px;
-            font-size: 1.1rem;
-            border-radius: 25px;
-        }
-        
-        .btn-primary:hover {
-            background: #1b5e20;
-            transform: scale(1.05);
-        }
-        
-        .feedback-message {
-            text-align: center;
-            padding: 15px;
-            margin-top: 20px;
-            border-radius: 10px;
-            display: none;
-        }
-        
-        .feedback-success {
-            background: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-        }
-        
-        .feedback-error {
-            background: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ecossistemas — Aula Interativa EJA</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #2d6a4f;
+    --verde-claro: #52b788;
+    --verde-menta: #95d5b2;
+    --amarelo: #f4a261;
+    --laranja: #e76f51;
+    --ceu: #90e0ef;
+    --terra: #6b4226;
+    --bg: #f0faf4;
+    --card-bg: #ffffff;
+    --texto: #1b2d23;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--texto);
+    overflow-x: hidden;
+  }
+
+  /* === HERO === */
+  .hero {
+    background: linear-gradient(160deg, #1b4332 0%, #2d6a4f 50%, #40916c 100%);
+    color: white;
+    padding: 60px 20px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    bottom: -2px; left: 0; right: 0;
+    height: 60px;
+    background: var(--bg);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .hero .floating {
+    font-size: 3.5rem;
+    animation: float 3s ease-in-out infinite;
+    display: inline-block;
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .hero h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    margin: 0;
+  }
+  .hero p {
+    font-size: 1.15rem;
+    opacity: 0.9;
+    max-width: 550px;
+    margin: 12px auto 0;
+  }
+
+  /* === PROGRESS === */
+  .progress-bar-custom {
+    background: linear-gradient(90deg, var(--verde-claro), var(--amarelo));
+    transition: width 0.5s ease;
+    border-radius: 20px;
+  }
+  .progress {
+    height: 12px;
+    border-radius: 20px;
+    background: #d0f0e0;
+  }
+
+  /* === SECTION CARDS === */
+  .section-card {
+    background: white;
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 4px 20px rgba(45,106,79,0.1);
+    border-left: 6px solid var(--verde-claro);
+    display: none;
+    animation: slideIn 0.4s ease;
+  }
+  .section-card.active { display: block; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--verde);
+    margin-bottom: 16px;
+  }
+  .section-title .icon { margin-right: 8px; }
+
+  /* === INFO CARDS === */
+  .info-card {
+    background: linear-gradient(135deg, #e8f8f0, #d0f0e0);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 2px solid #b7e4c7;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+  .info-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(45,106,79,0.15);
+  }
+  .info-card h5 { color: var(--verde); font-weight: 800; font-size: 1.1rem; }
+  .info-card p { margin: 0; color: #3a5a40; font-size: 0.97rem; }
+
+  /* === ECOSYSTEM EXPLORER === */
+  .eco-btn {
+    border: none;
+    border-radius: 16px;
+    padding: 18px 12px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 8px;
+    width: 100%;
+    color: white;
+  }
+  .eco-btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+  .eco-btn.floresta { background: linear-gradient(135deg, #1b4332, #2d6a4f); }
+  .eco-btn.oceano   { background: linear-gradient(135deg, #023e8a, #0077b6); }
+  .eco-btn.deserto  { background: linear-gradient(135deg, #8b5e3c, #d4845a); }
+  .eco-btn.savana   { background: linear-gradient(135deg, #7b6e3c, #c5a55a); }
+  .eco-btn.pantanal { background: linear-gradient(135deg, #2d6a4f, #5a9e6a); }
+  .eco-btn.cerrado  { background: linear-gradient(135deg, #6b4226, #a05a2c); }
+  .eco-btn .eco-icon { font-size: 2.4rem; }
+
+  .eco-detail {
+    display: none;
+    background: #f8fffe;
+    border-radius: 16px;
+    padding: 24px;
+    margin-top: 16px;
+    border: 2px solid var(--verde-menta);
+    animation: slideIn 0.3s ease;
+  }
+  .eco-detail.active { display: block; }
+  .eco-detail h4 { color: var(--verde); font-weight: 800; font-family: 'Baloo 2', cursive; }
+
+  /* === CHAIN GAME === */
+  .chain-item {
+    background: white;
+    border: 3px solid #b7e4c7;
+    border-radius: 14px;
+    padding: 14px 18px;
+    margin: 8px 0;
+    cursor: grab;
+    font-weight: 700;
+    font-size: 1rem;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 10px;
+    user-select: none;
+  }
+  .chain-item:active { cursor: grabbing; opacity: 0.7; }
+  .chain-item.correct { border-color: #40916c; background: #d8f3dc; color: #1b4332; }
+  .chain-item.wrong   { border-color: #e63946; background: #ffe5e5; }
+  .drop-zone {
+    border: 3px dashed #95d5b2;
+    border-radius: 14px;
+    padding: 14px;
+    min-height: 55px;
+    margin: 6px 0;
+    text-align: center;
+    color: #5a9e6a;
+    font-weight: 600;
+    transition: background 0.2s;
+  }
+  .drop-zone.over { background: #d8f3dc; }
+  .drop-zone.filled { border-style: solid; border-color: #40916c; }
+
+  /* === QUIZ === */
+  #quiz-section { display: none; }
+  .quiz-card {
+    background: white;
+    border-radius: 20px;
+    padding: 32px;
+    box-shadow: 0 6px 24px rgba(45,106,79,0.12);
+    animation: slideIn 0.4s ease;
+  }
+  .quiz-num {
+    display: inline-block;
+    background: var(--verde);
+    color: white;
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    text-align: center; line-height: 36px;
+    font-weight: 900; margin-right: 10px;
+  }
+  .quiz-q { font-size: 1.15rem; font-weight: 700; color: var(--texto); margin-bottom: 20px; }
+  .opt-btn {
+    display: block; width: 100%;
+    background: #f0faf4;
+    border: 2px solid #b7e4c7;
+    border-radius: 12px;
+    padding: 14px 18px;
+    text-align: left;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--texto);
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .opt-btn:hover { background: #d8f3dc; border-color: var(--verde-claro); transform: translateX(4px); }
+  .opt-btn.correta { background: #d8f3dc; border-color: #40916c; color: #1b4332; }
+  .opt-btn.errada  { background: #ffe5e5; border-color: #e63946; color: #7d1a1a; }
+  .opt-btn:disabled { cursor: default; transform: none; }
+
+  .feedback-box {
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-weight: 700;
+    margin-top: 12px;
+    display: none;
+  }
+  .feedback-box.show { display: block; }
+  .feedback-box.ok  { background: #d8f3dc; color: #1b4332; border: 2px solid #40916c; }
+  .feedback-box.nok { background: #ffe5e5; color: #7d1a1a; border: 2px solid #e63946; }
+
+  /* === BTN NEXT === */
+  .btn-next {
+    background: linear-gradient(135deg, var(--verde), var(--verde-claro));
+    color: white; border: none;
+    border-radius: 50px;
+    padding: 14px 36px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 14px rgba(45,106,79,0.3);
+  }
+  .btn-next:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(45,106,79,0.4); }
+  .btn-next:disabled { opacity: 0.5; cursor: default; transform: none; }
+
+  /* === RESULTADO === */
+  .resultado-box {
+    background: linear-gradient(135deg, #1b4332, #2d6a4f);
+    color: white;
+    border-radius: 24px;
+    padding: 40px;
+    text-align: center;
+    display: none;
+  }
+  .resultado-box.show { display: block; animation: slideIn 0.5s ease; }
+  .resultado-box .score-circle {
+    width: 130px; height: 130px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    border: 5px solid #95d5b2;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 2.5rem;
+    font-weight: 900;
+  }
+  .resultado-box .score-circle span { font-size: 0.9rem; font-weight: 600; opacity: 0.8; }
+
+  /* === NAV DOTS === */
+  .nav-dots { display: flex; justify-content: center; gap: 10px; margin: 16px 0 24px; flex-wrap: wrap; }
+  .nav-dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: #b7e4c7;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+  .nav-dot.active { background: var(--verde); transform: scale(1.3); }
+  .nav-dot.done   { background: var(--verde-claro); }
+
+  /* === GLOSSÁRIO === */
+  .gloss-term {
+    border-left: 4px solid var(--verde-claro);
+    padding: 10px 16px;
+    margin-bottom: 10px;
+    background: #f0faf4;
+    border-radius: 0 10px 10px 0;
+  }
+  .gloss-term strong { color: var(--verde); font-size: 1.05rem; }
+
+  /* === RESPONSIVO === */
+  @media(max-width:576px) {
+    .section-card { padding: 20px; }
+    .eco-btn .eco-icon { font-size: 1.8rem; }
+  }
+</style>
 </head>
 <body>
-    <div class="container quiz-container">
-        <div class="quiz-card">
-            <div class="quiz-header">
-                <h1><i class="fas fa-leaf me-2"></i>Ecossistemas Quiz</h1>
-                <p class="lead mb-0">Teste seus conhecimentos sobre a natureza!</p>
-            </div>
-            
-            <div class="quiz-body">
-                <!-- Timer oculto (não mostrado visualmente) -->
-                <div class="timer-display" style="display: none;" id="timerDisplay">
-                    <i class="fas fa-clock me-2"></i>Tempo: <span id="timer">0</span>s
-                </div>
-                
-                <!-- Barra de progresso -->
-                <div class="progress">
-                    <div class="progress-bar bg-success" id="progressBar" role="progressbar" style="width: 0%"></div>
-                </div>
-                
-                <!-- Área do quiz -->
-                <div id="quizArea">
-                    <div class="question-text" id="questionText"></div>
-                    <div id="optionsContainer"></div>
-                    
-                    <div class="d-flex justify-content-between mt-4">
-                        <button class="btn btn-outline-secondary" id="prevBtn" onclick="previousQuestion()">
-                            <i class="fas fa-arrow-left me-2"></i>Anterior
-                        </button>
-                        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">
-                            Próximo<i class="fas fa-arrow-right ms-2"></i>
-                        </button>
-                    </div>
-                </div>
-                
-                <!-- Ranking -->
-                <div class="ranking-section">
-                    <h3 class="ranking-title"><i class="fas fa-trophy me-2"></i>Ranking</h3>
-                    <div id="rankingList"></div>
-                </div>
-            </div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="floating mb-2">🌿</div>
+  <h1>Ecossistemas</h1>
+  <p>Uma aula interativa para você descobrir como a natureza funciona — e como nós fazemos parte dela!</p>
+  <div class="mt-3" style="font-size:0.9rem;opacity:0.75;">EJA — Ensino Fundamental · Ciências da Natureza</div>
+</div>
+
+<div class="container py-4" style="max-width:820px;">
+
+  <!-- PROGRESSO -->
+  <div class="mb-2 d-flex justify-content-between align-items-center">
+    <span class="fw-bold" style="color:var(--verde);">Seu progresso</span>
+    <span id="prog-label" class="fw-bold" style="color:var(--verde-claro);">Seção 1 de 6</span>
+  </div>
+  <div class="progress mb-3">
+    <div id="prog-bar" class="progress-bar progress-bar-custom" style="width:16.6%"></div>
+  </div>
+
+  <!-- NAV DOTS -->
+  <div class="nav-dots" id="nav-dots">
+    <button class="nav-dot active" onclick="goSection(0)" title="O que é um ecossistema?"></button>
+    <button class="nav-dot" onclick="goSection(1)" title="Componentes"></button>
+    <button class="nav-dot" onclick="goSection(2)" title="Ecossistemas do Brasil"></button>
+    <button class="nav-dot" onclick="goSection(3)" title="Cadeia alimentar"></button>
+    <button class="nav-dot" onclick="goSection(4)" title="Ameaças e cuidados"></button>
+    <button class="nav-dot" onclick="goSection(5)" title="Glossário"></button>
+  </div>
+
+  <!-- ======= SEÇÃO 0 — O QUE É ======= -->
+  <div class="section-card active" id="sec-0">
+    <div class="section-title"><span class="icon">🌍</span>O que é um Ecossistema?</div>
+    <p style="font-size:1.05rem;">Um <strong>ecossistema</strong> é um conjunto formado pelos <em>seres vivos</em> (plantas, animais, fungos, micro-organismos) e pelo <em>ambiente físico</em> (solo, água, ar, luz solar) que interagem entre si em um mesmo lugar.</p>
+    <p>Pense na sua cidade: há pessoas, animais, plantas, prédios, rios... Todos se influenciam! Na natureza acontece a mesma coisa, só que sem o cimento. 😄</p>
+
+    <div class="row g-3 mt-2">
+      <div class="col-md-6">
+        <div class="info-card" onclick="toggleExtra('e1')">
+          <h5>🌱 Seres vivos (biótico)</h5>
+          <p>Plantas, animais, fungos e bactérias. São os "moradores" do ecossistema.</p>
+          <div id="e1" style="display:none;margin-top:10px;font-size:0.93rem;color:#3a5a40;">
+            Exemplo: na Floresta Amazônica vivem mais de 40.000 espécies de plantas e 1.300 de pássaros! Cada ser tem seu papel.
+          </div>
         </div>
-    </div>
-    
-    <!-- Modal de Registro -->
-    <div class="modal fade" id="registerModal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title"><i class="fas fa-user-plus me-2"></i>Registre-se para jogar!</h5>
-                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="mb-3">
-                        <label for="playerName" class="form-label">Seu nome</label>
-                        <input type="text" class="form-control" id="playerName" placeholder="Digite seu nome" maxlength="20">
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" onclick="startQuiz()" data-bs-dismiss="modal">
-                        <i class="fas fa-play me-2"></i>Começar Quiz!
-                    </button>
-                </div>
-            </div>
+      </div>
+      <div class="col-md-6">
+        <div class="info-card" onclick="toggleExtra('e2')">
+          <h5>💧 Ambiente físico (abiótico)</h5>
+          <p>Água, solo, temperatura, luz, vento. É o "endereço" onde a vida acontece.</p>
+          <div id="e2" style="display:none;margin-top:10px;font-size:0.93rem;color:#3a5a40;">
+            Sem água e luz solar não haveria fotossíntese, e sem fotossíntese não haveria oxigênio para respirarmos!
+          </div>
         </div>
+      </div>
     </div>
-    
-    <!-- Modal de Resultado -->
-    <div class="modal fade" id="resultModal" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title"><i class="fas fa-star me-2"></i>Quiz Concluído!</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body text-center">
-                    <div id="resultMessage"></div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" onclick="resetQuiz()">
-                        <i class="fas fa-redo me-2"></i>Jogar Novamente
-                    </button>
-                </div>
-            </div>
+
+    <div class="alert mt-3" style="background:#fff8e1;border:2px solid #f4a261;border-radius:14px;">
+      <strong>🤔 Reflita:</strong> Você mora perto de algum rio, parque ou área verde? O que você observa de vivo e não-vivo nesse lugar?
+    </div>
+
+    <div class="text-end mt-4">
+      <button class="btn-next" onclick="nextSection()">Próximo: Componentes →</button>
+    </div>
+  </div>
+
+  <!-- ======= SEÇÃO 1 — COMPONENTES ======= -->
+  <div class="section-card" id="sec-1">
+    <div class="section-title"><span class="icon">🔬</span>Componentes do Ecossistema</div>
+    <p>Todo ecossistema tem três tipos de seres vivos conforme seu papel na alimentação:</p>
+
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="info-card" style="border-color:#40916c;background:linear-gradient(135deg,#d8f3dc,#b7e4c7);">
+          <h5>🌿 Produtores</h5>
+          <p>Plantas e algas que fabricam seu próprio alimento pela <strong>fotossíntese</strong>. São a base de tudo!</p>
         </div>
+      </div>
+      <div class="col-md-4">
+        <div class="info-card" style="border-color:#f4a261;background:linear-gradient(135deg,#fff3e0,#ffe0b2);">
+          <h5>🐛 Consumidores</h5>
+          <p>Animais que comem plantas (herbívoros), outros animais (carnívoros) ou os dois (onívoros).</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="info-card" style="border-color:#8d6e63;background:linear-gradient(135deg,#efebe9,#d7ccc8);">
+          <h5>🍄 Decompositores</h5>
+          <p>Fungos e bactérias que transformam matéria morta em nutrientes para o solo. Os "recicladores" da natureza!</p>
+        </div>
+      </div>
     </div>
-    
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <script>
-        // Questões do quiz (nível baixo de dificuldade)
-        const questions = [
-            {
-                question: "O que é um ecossistema?",
-                options: [
-                    "Um conjunto de seres vivos apenas",
-                    "Um conjunto de fatores não vivos apenas",
-                    "A interação entre seres vivos e o ambiente físico",
-                    "Apenas plantas e animais"
-                ],
-                correct: 2
-            },
-            {
-                question: "Qual destes é um exemplo de produtor em um ecossistema?",
-                options: [
-                    "Leão",
-                    "Cogumelo",
-                    "Capim",
-                    "Bactéria"
-                ],
-                correct: 2
-            },
-            {
-                question: "O que é a fotossíntese?",
-                options: [
-                    "Processo de respiração dos animais",
-                    "Processo das plantas para produzir seu alimento",
-                    "Processo de decomposição",
-                    "Processo de reprodução"
-                ],
-                correct: 1
-            },
-            {
-                question: "Qual ecossistema é conhecido como a 'floresta tropical' brasileira?",
-                options: [
-                    "Caatinga",
-                    "Cerrado",
-                    "Amazônia",
-                    "Pantanal"
-                ],
-                correct: 2
-            },
-            {
-                question: "O que são decompositores?",
-                options: [
-                    "Animais que comem outros animais",
-                    "Organismos que decompõem matéria orgânica",
-                    "Plantas aquáticas",
-                    "Animais herbívoros"
-                ],
-                correct: 1
-            },
-            {
-                question: "Qual é a principal fonte de energia para a maioria dos ecossistemas?",
-                options: [
-                    "Água",
-                    "Solo",
-                    "Sol",
-                    "Vento"
-                ],
-                correct: 2
-            },
-            {
-                question: "O que é uma cadeia alimentar?",
-                options: [
-                    "Relação de quem come quem em um ecossistema",
-                    "Um tipo de planta",
-                    "Um fenômeno climático",
-                    "Uma forma de reprodução"
-                ],
-                correct: 0
-            },
-            {
-                question: "Qual destes é um ecossistema aquático?",
-                options: [
-                    "Deserto",
-                    "Floresta",
-                    "Recife de coral",
-                    "Tundra"
-                ],
-                correct: 2
-            },
-            {
-                question: "O que são animais herbívoros?",
-                options: [
-                    "Animais que comem outros animais",
-                    "Animais que comem plantas",
-                    "Animais que comem tudo",
-                    "Animais que se decompõem"
-                ],
-                correct: 1
-            },
-            {
-                question: "Qual a importância das abelhas para os ecossistemas?",
-                options: [
-                    "Produzem mel apenas",
-                    "Polinizam as plantas",
-                    "Decompõem matéria orgânica",
-                    "Controlam pragas"
-                ],
-                correct: 1
-            }
-        ];
-        
-        // Variáveis globais
-        let currentQuestion = 0;
-        let answers = new Array(questions.length).fill(null);
-        let playerName = "";
-        let startTime = null;
-        let timerInterval = null;
-        let timeSpent = 0;
-        let ranking = [];
-        
-        // Carregar ranking do localStorage
-        function loadRanking() {
-            const savedRanking = localStorage.getItem('quizRanking');
-            if (savedRanking) {
-                ranking = JSON.parse(savedRanking);
-                updateRankingDisplay();
-            }
-        }
-        
-        // Salvar ranking no localStorage
-        function saveRanking() {
-            localStorage.setItem('quizRanking', JSON.stringify(ranking));
-        }
-        
-        // Atualizar display do ranking
-        function updateRankingDisplay() {
-            const rankingList = document.getElementById('rankingList');
-            rankingList.innerHTML = '';
-            
-            if (ranking.length === 0) {
-                rankingList.innerHTML = '<p class="text-muted text-center">Nenhuma pontuação ainda. Seja o primeiro!</p>';
-                return;
-            }
-            
-            // Ordenar por pontuação (maior primeiro) e tempo (menor primeiro)
-            const sortedRanking = [...ranking].sort((a, b) => {
-                if (b.score !== a.score) return b.score - a.score;
-                return a.time - b.time;
-            });
-            
-            sortedRanking.slice(0, 10).forEach((item, index) => {
-                const medalClass = index === 0 ? 'medal-1' : index === 1 ? 'medal-2' : index === 2 ? 'medal-3' : '';
-                
-                const rankingItem = document.createElement('div');
-                rankingItem.className = 'ranking-item';
-                rankingItem.innerHTML = `
-                    <div class="ranking-position ${medalClass}">${index + 1}</div>
-                    <div class="ranking-info">
-                        <div class="ranking-name">${item.name}</div>
-                        <small class="text-muted">Acertos: ${item.score}/10 | Tempo: ${item.time}s</small>
-                    </div>
-                    <div class="ranking-score">${item.score} pts</div>
-                `;
-                rankingList.appendChild(rankingItem);
-            });
-        }
-        
-        // Iniciar timer
-        function startTimer() {
-            startTime = Date.now();
-            timerInterval = setInterval(() => {
-                if (startTime) {
-                    timeSpent = Math.floor((Date.now() - startTime) / 1000);
-                    document.getElementById('timer').textContent = timeSpent;
-                }
-            }, 1000);
-        }
-        
-        // Parar timer
-        function stopTimer() {
-            if (timerInterval) {
-                clearInterval(timerInterval);
-                timerInterval = null;
-            }
-        }
-        
-        // Calcular pontuação final
-        function calculateScore() {
-            let correctCount = 0;
-            answers.forEach((answer, index) => {
-                if (answer === questions[index].correct) {
-                    correctCount++;
-                }
-            });
-            
-            // Pontuação baseada em acertos (0-10) e tempo (bônus)
-            // Tempo mais rápido dá mais pontos
-            const timeBonus = Math.max(0, 100 - timeSpent); // Máximo 100 pontos de bônus
-            const finalScore = correctCount + (timeBonus / 10); // Pontuação final (acertos + bônus decimal)
-            
-            return {
-                correct: correctCount,
-                total: questions.length,
-                score: correctCount,
-                time: timeSpent,
-                finalScore: finalScore
-            };
-        }
-        
-        // Começar quiz
-        function startQuiz() {
-            const nameInput = document.getElementById('playerName');
-            if (!nameInput.value.trim()) {
-                alert('Por favor, digite seu nome!');
-                return false;
-            }
-            
-            playerName = nameInput.value.trim();
-            resetQuizState();
-            startTimer();
-            loadQuestion();
-            
-            return true;
-        }
-        
-        // Resetar estado do quiz
-        function resetQuizState() {
-            currentQuestion = 0;
-            answers = new Array(questions.length).fill(null);
-            timeSpent = 0;
-            startTime = null;
-            stopTimer();
-            
-            document.getElementById('progressBar').style.width = '0%';
-            document.querySelectorAll('.option-btn').forEach(btn => {
-                btn.classList.remove('selected', 'correct', 'wrong');
-            });
-        }
-        
-        // Carregar questão
-        function loadQuestion() {
-            const question = questions[currentQuestion];
-            document.getElementById('questionText').textContent = `${currentQuestion + 1}. ${question.question}`;
-            
-            let optionsHtml = '';
-            question.options.forEach((option, index) => {
-                const isSelected = answers[currentQuestion] === index;
-                optionsHtml += `
-                    <div class="option-btn ${isSelected ? 'selected' : ''}" onclick="selectOption(${index})">
-                        ${String.fromCharCode(65 + index)}. ${option}
-                    </div>
-                `;
-            });
-            
-            document.getElementById('optionsContainer').innerHTML = optionsHtml;
-            
-            // Atualizar botões
-            document.getElementById('prevBtn').disabled = currentQuestion === 0;
-            document.getElementById('nextBtn').innerHTML = currentQuestion === questions.length - 1 ? 
-                '<i class="fas fa-check me-2"></i>Finalizar' : 
-                'Próximo<i class="fas fa-arrow-right ms-2"></i>';
-            
-            // Atualizar progresso
-            const progress = ((currentQuestion + 1) / questions.length) * 100;
-            document.getElementById('progressBar').style.width = `${progress}%`;
-        }
-        
-        // Selecionar opção
-        function selectOption(index) {
-            if (answers[currentQuestion] !== null) return; // Não permitir alterar resposta
-            
-            answers[currentQuestion] = index;
-            
-            // Atualizar visual
-            document.querySelectorAll('.option-btn').forEach((btn, i) => {
-                if (i === index) {
-                    btn.classList.add('selected');
-                } else {
-                    btn.classList.remove('selected');
-                }
-            });
-        }
-        
-        // Próxima questão
-        function nextQuestion() {
-            if (answers[currentQuestion] === null) {
-                alert('Por favor, selecione uma resposta!');
-                return;
-            }
-            
-            if (currentQuestion === questions.length - 1) {
-                finishQuiz();
-            } else {
-                currentQuestion++;
-                loadQuestion();
-            }
-        }
-        
-        // Questão anterior
-        function previousQuestion() {
-            if (currentQuestion > 0) {
-                currentQuestion--;
-                loadQuestion();
-            }
-        }
-        
-        // Finalizar quiz
-        function finishQuiz() {
-            stopTimer();
-            
-            const result = calculateScore();
-            
-            // Adicionar ao ranking
-            ranking.push({
-                name: playerName,
-                score: result.correct,
-                time: result.time
-            });
-            
-            // Ordenar e manter apenas top 10
-            ranking.sort((a, b) => {
-                if (b.score !== a.score) return b.score - a.score;
-                return a.time - b.time;
-            });
-            ranking = ranking.slice(0, 10);
-            
-            saveRanking();
-            updateRankingDisplay();
-            
-            // Mostrar resultado
-            let message = '';
-            if (result.correct === 10) {
-                message = '<i class="fas fa-crown fa-3x text-warning mb-3"></i>';
-                message += `<h3>Parabéns! Pontuação perfeita!</h3>`;
-            } else if (result.correct >= 7) {
-                message = '<i class="fas fa-star fa-3x text-success mb-3"></i>';
-                message += `<h3>Muito bom!</h3>`;
-            } else {
-                message = '<i class="fas fa-smile fa-3x text-primary mb-3"></i>';
-                message += `<h3>Bom treino!</h3>`;
-            }
-            
-            message += `<p class="lead">Você acertou ${result.correct} de ${result.total} questões</p>`;
-            message += `<p>Tempo total: ${result.time} segundos</p>`;
-            
-            document.getElementById('resultMessage').innerHTML = message;
-            
-            // Mostrar modal
-            const resultModal = new bootstrap.Modal(document.getElementById('resultModal'));
-            resultModal.show();
-        }
-        
-        // Resetar quiz
-        function resetQuiz() {
-            document.getElementById('playerName').value = '';
-            const registerModal = new bootstrap.Modal(document.getElementById('registerModal'));
-            registerModal.show();
-        }
-        
-        // Inicializar
-        document.addEventListener('DOMContentLoaded', () => {
-            loadRanking();
-            
-            // Mostrar modal de registro
-            const registerModal = new bootstrap.Modal(document.getElementById('registerModal'));
-            registerModal.show();
-        });
-    </script>
+
+    <div class="mt-4 p-3" style="background:#f0faf4;border-radius:16px;border:2px solid #b7e4c7;">
+      <strong style="color:var(--verde);">🔄 Ciclo de energia e matéria</strong>
+      <p class="mb-0 mt-2">A energia flui em <em>uma direção</em> — do Sol → Produtores → Consumidores. A matéria, porém, <em>se recicla</em>: os decompositores devolvem nutrientes ao solo, que nutrem as plantas novamente. Um ciclo perfeito!</p>
+    </div>
+
+    <div class="mt-3 p-3" style="background:#fff8e1;border-radius:14px;border:2px solid #f4a261;">
+      <strong>💡 Sabia que?</strong> Os fungos são tão importantes que, se eles desaparecessem, a Terra ficaria coberta de matéria morta acumulada por milhares de anos!
+    </div>
+
+    <div class="d-flex justify-content-between mt-4">
+      <button class="btn-next" style="background:linear-gradient(135deg,#6c757d,#adb5bd);" onclick="prevSection()">← Voltar</button>
+      <button class="btn-next" onclick="nextSection()">Próximo: Ecossistemas do Brasil →</button>
+    </div>
+  </div>
+
+  <!-- ======= SEÇÃO 2 — ECOSSISTEMAS BR ======= -->
+  <div class="section-card" id="sec-2">
+    <div class="section-title"><span class="icon">🇧🇷</span>Ecossistemas do Brasil</div>
+    <p>O Brasil é um dos países com <strong>maior biodiversidade do mundo</strong>. Clique em cada ecossistema para conhecê-lo:</p>
+
+    <div class="row g-2 mb-3">
+      <div class="col-6 col-md-4"><button class="eco-btn floresta" onclick="showEco('floresta')"><span class="eco-icon">🌳</span>Floresta Amazônica</button></div>
+      <div class="col-6 col-md-4"><button class="eco-btn oceano"   onclick="showEco('oceano')"><span class="eco-icon">🌊</span>Oceano / Mares</button></div>
+      <div class="col-6 col-md-4"><button class="eco-btn cerrado"  onclick="showEco('cerrado')"><span class="eco-icon">🌾</span>Cerrado</button></div>
+      <div class="col-6 col-md-4"><button class="eco-btn pantanal" onclick="showEco('pantanal')"><span class="eco-icon">🦜</span>Pantanal</button></div>
+      <div class="col-6 col-md-4"><button class="eco-btn savana"   onclick="showEco('caatinga')"><span class="eco-icon">🦂</span>Caatinga</button></div>
+      <div class="col-6 col-md-4"><button class="eco-btn deserto"  onclick="showEco('mata-atlantica')"><span class="eco-icon">🦋</span>Mata Atlântica</button></div>
+    </div>
+
+    <div id="eco-floresta" class="eco-detail active">
+      <h4>🌳 Floresta Amazônica</h4>
+      <p>A maior floresta tropical do mundo! Cobre mais de 5 milhões de km² e abriga 10% de toda a biodiversidade do planeta. Regula o clima da América do Sul e produz "rios voadores" de umidade que levam chuva a outros estados.</p>
+      <p><strong>Ameaça:</strong> Desmatamento para agropecuária e mineração ilegal. <strong>Proteção:</strong> Unidades de conservação e territórios indígenas.</p>
+    </div>
+    <div id="eco-oceano" class="eco-detail">
+      <h4>🌊 Oceano / Mares</h4>
+      <p>Cobre 71% da Terra! O plâncton marinho produz mais da metade do oxigênio que respiramos. Recifes de coral são como "cidades subaquáticas" — abrigam 25% das espécies marinhas mesmo ocupando menos de 1% dos oceanos.</p>
+      <p><strong>Ameaça:</strong> Poluição por plástico, aquecimento e acidificação da água. <strong>Proteção:</strong> Reduzir uso de plástico descartável e respeitar áreas de pesca.</p>
+    </div>
+    <div id="eco-cerrado" class="eco-detail">
+      <h4>🌾 Cerrado</h4>
+      <p>A savana mais rica do mundo! Cobre 22% do Brasil e é o berço das águas — nascem aqui rios que abastecem várias regiões. Plantas com raízes profundas sobrevivem à seca e ao fogo natural.</p>
+      <p><strong>Ameaça:</strong> Já perdeu quase 50% da cobertura original para soja e pecuária. <strong>Espécies:</strong> Lobo-guará, tamanduá-bandeira, ema.</p>
+    </div>
+    <div id="eco-pantanal" class="eco-detail">
+      <h4>🦜 Pantanal</h4>
+      <p>A maior planície alagável do mundo! Fica no Centro-Oeste brasileiro. Na cheia, vira um imenso lago raso cheio de vida. Na seca, concentra animais que aproveitam os últimos poços d'água.</p>
+      <p><strong>Fauna:</strong> Onça-pintada, capivara, tuiuiú (ave símbolo do Pantanal), jacaré. <strong>Ameaça:</strong> Incêndios e desmatamento nas bordas.</p>
+    </div>
+    <div id="eco-caatinga" class="eco-detail">
+      <h4>🦂 Caatinga</h4>
+      <p>Único bioma 100% brasileiro! Ocupa o semiárido do Nordeste. As plantas e animais têm adaptações incríveis à seca: cactos armazenam água, lagartos entram em torpor, sementes esperam anos para germinar.</p>
+      <p><strong>Fauna:</strong> Preá, gambá, rolinhas, cobras e escorpiões. <strong>Ameaça:</strong> Retirada de madeira para carvão e desertificação.</p>
+    </div>
+    <div id="eco-mata-atlantica" class="eco-detail">
+      <h4>🦋 Mata Atlântica</h4>
+      <p>Já foi 15% do território brasileiro, mas hoje restam menos de 12% da cobertura original. Mesmo assim, é um dos 5 hotspots de biodiversidade mais ricos do planeta. Abriga espécies que não existem em nenhum outro lugar!</p>
+      <p><strong>Fauna:</strong> Mico-leão-dourado, muriqui, jaguatirica. <strong>Proteção:</strong> Reflorestamento e corredores ecológicos.</p>
+    </div>
+
+    <div class="d-flex justify-content-between mt-4">
+      <button class="btn-next" style="background:linear-gradient(135deg,#6c757d,#adb5bd);" onclick="prevSection()">← Voltar</button>
+      <button class="btn-next" onclick="nextSection()">Próximo: Cadeia Alimentar →</button>
+    </div>
+  </div>
+
+  <!-- ======= SEÇÃO 3 — CADEIA ALIMENTAR ======= -->
+  <div class="section-card" id="sec-3">
+    <div class="section-title"><span class="icon">🦁</span>Cadeia Alimentar</div>
+    <p>A cadeia alimentar mostra <strong>quem come quem</strong> num ecossistema. Cada seta indica a passagem de energia de um ser para o outro.</p>
+
+    <div class="p-4 mb-3" style="background:linear-gradient(135deg,#f0faf4,#e0f5ea);border-radius:16px;border:2px solid #b7e4c7;">
+      <div class="text-center" style="font-size:1.1rem;font-weight:700;color:var(--verde);letter-spacing:1px;">
+        ☀️ Luz Solar
+        <span class="mx-2" style="color:#95d5b2;font-size:1.5rem;">→</span>
+        🌿 Capim (produtor)
+        <span class="mx-2" style="color:#95d5b2;font-size:1.5rem;">→</span>
+        🐛 Gafanhoto (cons. 1°)
+        <span class="mx-2" style="color:#95d5b2;font-size:1.5rem;">→</span>
+        🐸 Sapo (cons. 2°)
+        <span class="mx-2" style="color:#95d5b2;font-size:1.5rem;">→</span>
+        🐍 Cobra (cons. 3°)
+        <span class="mx-2" style="color:#95d5b2;font-size:1.5rem;">→</span>
+        🦅 Gavião (cons. 4°)
+        <span class="mx-2" style="color:#95d5b2;font-size:1.5rem;">→</span>
+        🍄 Decompositor
+      </div>
+    </div>
+
+    <p><strong>Teia alimentar</strong> = várias cadeias interligadas. Na natureza real, cada animal se alimenta de muitas espécies diferentes, formando uma teia complexa.</p>
+
+    <div class="mt-3 p-3" style="background:#fff3e0;border-radius:14px;border:2px solid #f4a261;">
+      <strong>🎯 Atividade — Organize a cadeia!</strong><br>
+      Arraste os itens abaixo para a ordem correta da cadeia alimentar da Floresta:
+    </div>
+
+    <div class="row mt-3">
+      <div class="col-md-5">
+        <div style="font-weight:700;color:var(--verde);margin-bottom:8px;">Itens para organizar:</div>
+        <div id="chain-source">
+          <div class="chain-item" draggable="true" data-val="1" id="ci-gaviao">🦅 Gavião</div>
+          <div class="chain-item" draggable="true" data-val="3" id="ci-serpente">🐍 Serpente</div>
+          <div class="chain-item" draggable="true" data-val="0" id="ci-planta">🌿 Planta</div>
+          <div class="chain-item" draggable="true" data-val="2" id="ci-rato">🐭 Rato</div>
+        </div>
+      </div>
+      <div class="col-md-7">
+        <div style="font-weight:700;color:var(--verde);margin-bottom:8px;">Ordem da cadeia (1° → último):</div>
+        <div class="drop-zone" id="dz-0" data-pos="0" ondrop="dropItem(event)" ondragover="allowDrop(event)">1° lugar — Produtor</div>
+        <div class="drop-zone" id="dz-1" data-pos="1" ondrop="dropItem(event)" ondragover="allowDrop(event)">2° lugar — Consumidor primário</div>
+        <div class="drop-zone" id="dz-2" data-pos="2" ondrop="dropItem(event)" ondragover="allowDrop(event)">3° lugar — Consumidor secundário</div>
+        <div class="drop-zone" id="dz-3" data-pos="3" ondrop="dropItem(event)" ondragover="allowDrop(event)">4° lugar — Consumidor terciário</div>
+        <button class="btn-next mt-2" onclick="checkChain()" style="padding:10px 24px;font-size:0.95rem;">Verificar ✓</button>
+        <div id="chain-feedback" class="feedback-box mt-2"></div>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-between mt-4">
+      <button class="btn-next" style="background:linear-gradient(135deg,#6c757d,#adb5bd);" onclick="prevSection()">← Voltar</button>
+      <button class="btn-next" onclick="nextSection()">Próximo: Ameaças →</button>
+    </div>
+  </div>
+
+  <!-- ======= SEÇÃO 4 — AMEAÇAS ======= -->
+  <div class="section-card" id="sec-4">
+    <div class="section-title"><span class="icon">⚠️</span>Ameaças e Como Cuidar</div>
+    <p>Os ecossistemas sofrem com ações humanas. Mas <strong>nós também somos a solução</strong>!</p>
+
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="p-3 h-100" style="background:#fff0f0;border-radius:16px;border:2px solid #ffb3b3;">
+          <h5 style="color:#c0392b;">🚨 Principais Ameaças</h5>
+          <ul class="mb-0" style="padding-left:18px;line-height:2;">
+            <li><strong>Desmatamento</strong> — derrubada de florestas</li>
+            <li><strong>Queimadas</strong> — especialmente no Cerrado e Pantanal</li>
+            <li><strong>Poluição</strong> — rios, solos e ar contaminados</li>
+            <li><strong>Caça e pesca predatória</strong> — espécies em extinção</li>
+            <li><strong>Mudanças climáticas</strong> — aquecimento global altera habitats</li>
+            <li><strong>Espécies invasoras</strong> — desequilíbrio nas cadeias</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="p-3 h-100" style="background:#f0fff0;border-radius:16px;border:2px solid #95d5b2;">
+          <h5 style="color:var(--verde);">✅ O que podemos fazer</h5>
+          <ul class="mb-0" style="padding-left:18px;line-height:2;">
+            <li>Reduzir, reutilizar e reciclar lixo</li>
+            <li>Economizar água no dia a dia</li>
+            <li>Preferir produtos sem agrotóxico</li>
+            <li>Não jogar lixo em rios e matas</li>
+            <li>Plantar árvores e apoiar o reflorestamento</li>
+            <li>Consumir de forma consciente</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-4 p-4" style="background:linear-gradient(135deg,#1b4332,#2d6a4f);color:white;border-radius:18px;">
+      <h5 style="font-family:'Baloo 2',cursive;font-size:1.3rem;">🌍 Conexão com o cotidiano</h5>
+      <p class="mb-0">Cada decisão do dia a dia impacta os ecossistemas. O sabão que vai para o ralo vai para o rio. O plástico descartado pode chegar ao oceano. <em>Nossas escolhas locais têm efeitos globais.</em></p>
+    </div>
+
+    <div class="d-flex justify-content-between mt-4">
+      <button class="btn-next" style="background:linear-gradient(135deg,#6c757d,#adb5bd);" onclick="prevSection()">← Voltar</button>
+      <button class="btn-next" onclick="nextSection()">Próximo: Glossário →</button>
+    </div>
+  </div>
+
+  <!-- ======= SEÇÃO 5 — GLOSSÁRIO ======= -->
+  <div class="section-card" id="sec-5">
+    <div class="section-title"><span class="icon">📚</span>Glossário</div>
+    <p>Palavras importantes que você aprendeu nesta aula:</p>
+
+    <div class="gloss-term"><strong>Ecossistema</strong> — conjunto de seres vivos e ambiente físico que interagem em um mesmo local.</div>
+    <div class="gloss-term"><strong>Biótico</strong> — tudo que é vivo: plantas, animais, fungos, bactérias.</div>
+    <div class="gloss-term"><strong>Abiótico</strong> — fatores não vivos: água, solo, temperatura, luz solar, ar.</div>
+    <div class="gloss-term"><strong>Produtor</strong> — ser vivo que produz seu próprio alimento pela fotossíntese (plantas, algas).</div>
+    <div class="gloss-term"><strong>Consumidor</strong> — ser vivo que se alimenta de outros organismos.</div>
+    <div class="gloss-term"><strong>Decompositor</strong> — fungo ou bactéria que decompõe matéria orgânica morta e devolve nutrientes ao solo.</div>
+    <div class="gloss-term"><strong>Cadeia alimentar</strong> — sequência que mostra quem come quem num ecossistema.</div>
+    <div class="gloss-term"><strong>Teia alimentar</strong> — conjunto de várias cadeias alimentares interligadas.</div>
+    <div class="gloss-term"><strong>Fotossíntese</strong> — processo pelo qual as plantas convertem luz solar + CO₂ + água em açúcar e oxigênio.</div>
+    <div class="gloss-term"><strong>Biodiversidade</strong> — variedade de espécies vivas em uma região.</div>
+    <div class="gloss-term"><strong>Bioma</strong> — grande região com clima, vegetação e fauna característicos (ex: Amazônia, Cerrado).</div>
+    <div class="gloss-term"><strong>Espécie em extinção</strong> — espécie com risco de desaparecer para sempre.</div>
+
+    <div class="d-flex justify-content-between mt-4">
+      <button class="btn-next" style="background:linear-gradient(135deg,#6c757d,#adb5bd);" onclick="prevSection()">← Voltar</button>
+      <button class="btn-next" onclick="startQuiz()">🎯 Iniciar Quiz Final →</button>
+    </div>
+  </div>
+
+  <!-- ======= QUIZ ======= -->
+  <div id="quiz-section">
+    <div class="text-center mb-4">
+      <h2 style="font-family:'Baloo 2',cursive;color:var(--verde);font-size:2rem;">🎯 Quiz — Ecossistemas</h2>
+      <p style="color:#5a9e6a;">Responda com calma. Cada pergunta traz uma explicação!</p>
+      <div class="progress mb-2">
+        <div id="quiz-prog" class="progress-bar progress-bar-custom" style="width:0%"></div>
+      </div>
+      <small id="quiz-prog-label" style="color:var(--verde-claro);font-weight:700;">Pergunta 0 de 10</small>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <div class="resultado-box" id="resultado">
+      <h3 style="font-family:'Baloo 2',cursive;font-size:2rem;margin-bottom:20px;">🏆 Parabéns!</h3>
+      <div class="score-circle" id="score-circle">
+        <span id="score-val">0</span>
+        <span>/10</span>
+      </div>
+      <p id="score-msg" style="font-size:1.15rem;margin:16px 0;"></p>
+      <button class="btn-next mt-2" onclick="restartQuiz()">🔄 Tentar Novamente</button>
+      <button class="btn-next mt-2 ms-2" onclick="goSection(0);document.getElementById('quiz-section').style.display='none';" style="background:linear-gradient(135deg,#40916c,#52b788);">📖 Rever Aula</button>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<footer class="text-center py-4 mt-4" style="background:#1b4332;color:#95d5b2;font-size:0.9rem;">
+  🌿 EJA — Ensino Fundamental · Ciências da Natureza · Metodologia Construcionista
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ============ NAVEGAÇÃO ============
+let currentSection = 0;
+const totalSections = 6;
+
+function updateProgress() {
+  const pct = ((currentSection + 1) / totalSections) * 100;
+  document.getElementById('prog-bar').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = `Seção ${currentSection + 1} de ${totalSections}`;
+  const dots = document.querySelectorAll('.nav-dot');
+  dots.forEach((d, i) => {
+    d.classList.remove('active','done');
+    if (i === currentSection) d.classList.add('active');
+    else if (i < currentSection) d.classList.add('done');
+  });
+}
+
+function showSection(idx) {
+  document.querySelectorAll('.section-card').forEach(c => c.classList.remove('active'));
+  const sec = document.getElementById('sec-' + idx);
+  if (sec) { sec.classList.add('active'); currentSection = idx; updateProgress(); }
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function goSection(idx) { showSection(idx); }
+function nextSection() { if (currentSection < totalSections - 1) showSection(currentSection + 1); }
+function prevSection() { if (currentSection > 0) showSection(currentSection - 1); }
+
+function toggleExtra(id) {
+  const el = document.getElementById(id);
+  el.style.display = el.style.display === 'none' ? 'block' : 'none';
+}
+
+// ============ ECOSISTEMAS ============
+function showEco(id) {
+  document.querySelectorAll('.eco-detail').forEach(e => e.classList.remove('active'));
+  const el = document.getElementById('eco-' + id);
+  if (el) { el.classList.add('active'); el.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+}
+
+// ============ CADEIA ALIMENTAR (DRAG & DROP) ============
+let draggedId = null;
+const correctOrder = { 0: '0', 1: '1', 2: '2', 3: '3' }; // plant=0,gaviao=1,rato=2,serpente=3 → posições
+
+document.querySelectorAll('.chain-item').forEach(item => {
+  item.addEventListener('dragstart', e => {
+    draggedId = e.target.id;
+    e.target.style.opacity = '0.5';
+  });
+  item.addEventListener('dragend', e => { e.target.style.opacity = '1'; });
+});
+
+function allowDrop(e) {
+  e.preventDefault();
+  e.currentTarget.classList.add('over');
+}
+document.querySelectorAll('.drop-zone').forEach(z => {
+  z.addEventListener('dragleave', () => z.classList.remove('over'));
+});
+
+const dropData = {}; // pos -> itemId
+function dropItem(e) {
+  e.preventDefault();
+  const zone = e.currentTarget;
+  zone.classList.remove('over');
+  if (!draggedId) return;
+  const pos = zone.dataset.pos;
+  // put item label in zone
+  const item = document.getElementById(draggedId);
+  dropData[pos] = draggedId;
+  zone.textContent = item.textContent;
+  zone.classList.add('filled');
+  draggedId = null;
+}
+
+// correct: pos0=planta, pos1=rato, pos2=serpente, pos3=gaviao
+const correctDrop = { '0':'ci-planta', '1':'ci-rato', '2':'ci-serpente', '3':'ci-gaviao' };
+function checkChain() {
+  let ok = true;
+  for (let p = 0; p < 4; p++) {
+    const zone = document.getElementById('dz-' + p);
+    if (dropData[p] !== correctDrop[p]) ok = false;
+  }
+  const fb = document.getElementById('chain-feedback');
+  fb.classList.add('show');
+  if (ok) {
+    fb.className = 'feedback-box show ok';
+    fb.innerHTML = '✅ Parabéns! Ordem correta: Planta → Rato → Serpente → Gavião. Você entendeu como a energia flui na cadeia!';
+  } else {
+    fb.className = 'feedback-box show nok';
+    fb.innerHTML = '❌ Não está certo ainda. Lembre: o produtor (planta) vem primeiro! Tente novamente.';
+  }
+}
+
+// ============ QUIZ ============
+const perguntas = [
+  {
+    q: "O que é um ecossistema?",
+    opts: ["Apenas os animais de uma região","Apenas as plantas de uma floresta","O conjunto de seres vivos e o ambiente físico que interagem num mesmo local","Somente os rios e lagos de uma área"],
+    correta: 2,
+    explicacao: "Ecossistema = seres vivos (fauna, flora, fungos...) + ambiente físico (água, solo, luz) interagindo juntos."
+  },
+  {
+    q: "Qual é o nome dado aos fatores NÃO vivos de um ecossistema, como água, solo e temperatura?",
+    opts: ["Fatores bióticos","Fatores abióticos","Fatores bióticos produtores","Fatores decompositores"],
+    correta: 1,
+    explicacao: "Abiótico = sem vida. Os fatores abióticos são os elementos físicos e químicos do ambiente."
+  },
+  {
+    q: "As plantas são chamadas de 'produtores' porque:",
+    opts: ["Produzem muitos frutos para os animais","Fabricam seu próprio alimento através da fotossíntese","Produzem animais no interior de suas raízes","São produzidas pelos decompositores"],
+    correta: 1,
+    explicacao: "Pela fotossíntese, as plantas usam luz solar, água e CO₂ para produzir glicose (açúcar) — seu próprio alimento."
+  },
+  {
+    q: "Os fungos e bactérias são chamados de decompositores porque:",
+    opts: ["Devoram animais vivos no solo","Transformam matéria orgânica morta em nutrientes que voltam ao solo","Decompõem o oxigênio do ar em outros gases","Alimentam as plantas diretamente com luz solar"],
+    correta: 1,
+    explicacao: "Os decompositores são os 'recicladores' da natureza: transformam folhas, galhos e animais mortos em nutrientes minerais que as plantas absorvem."
+  },
+  {
+    q: "Na cadeia alimentar 'capim → gafanhoto → sapo → cobra → gavião', quem é o consumidor primário?",
+    opts: ["Capim","Sapo","Gafanhoto","Gavião"],
+    correta: 2,
+    explicacao: "O consumidor primário é quem come o produtor (planta). O gafanhoto come capim, então é o 1° consumidor."
+  },
+  {
+    q: "Qual bioma brasileiro é considerado o único 100% exclusivo do Brasil?",
+    opts: ["Amazônia","Cerrado","Pantanal","Caatinga"],
+    correta: 3,
+    explicacao: "A Caatinga é o único bioma que existe exclusivamente em território brasileiro, no semiárido nordestino."
+  },
+  {
+    q: "O que é biodiversidade?",
+    opts: ["A quantidade de água doce de uma região","A variedade de espécies vivas em uma região ou no planeta","O nome do maior ecossistema do planeta","A diversidade de tipos de solo de um bioma"],
+    correta: 1,
+    explicacao: "Biodiversidade = bio (vida) + diversidade = a variedade de formas de vida (plantas, animais, fungos, bactérias) em um determinado lugar."
+  },
+  {
+    q: "Qual das ações abaixo é uma AMEAÇA aos ecossistemas?",
+    opts: ["Plantar árvores nativas","Economizar água no dia a dia","Desmatamento para abertura de pastagens","Criar unidades de conservação"],
+    correta: 2,
+    explicacao: "O desmatamento destrói habitats, extingue espécies e desequilibra o clima. As demais opções ajudam a proteger os ecossistemas."
+  },
+  {
+    q: "A Floresta Amazônica influencia o clima de outros estados brasileiros através dos chamados:",
+    opts: ["Rios subterrâneos","Rios voadores de umidade","Correntes de ar quente","Ciclos de marés fluviais"],
+    correta: 1,
+    explicacao: "A Amazônia libera enormes quantidades de vapor d'água que formam 'rios voadores' aéreos, levando chuva para o Centro-Sul do Brasil."
+  },
+  {
+    q: "Se todos os decompositores desaparecessem de um ecossistema, o que aconteceria?",
+    opts: ["Nada mudaria, pois não são importantes","Os animais teriam mais comida disponível","A matéria orgânica morta se acumularia e os nutrientes não voltariam ao solo, prejudicando as plantas","As plantas cresceriam mais rápido sem concorrência"],
+    correta: 2,
+    explicacao: "Sem decompositores, folhas, galhos e animais mortos se acumulariam sem virar nutrientes, empobrecendo o solo e prejudicando toda a cadeia alimentar."
+  }
+];
+
+let quizIdx = 0;
+let acertos = 0;
+let respondido = false;
+
+function startQuiz() {
+  quizIdx = 0; acertos = 0; respondido = false;
+  document.querySelectorAll('.section-card').forEach(c => c.classList.remove('active'));
+  document.getElementById('quiz-section').style.display = 'block';
+  document.getElementById('resultado').classList.remove('show');
+  document.getElementById('prog-label').textContent = 'Quiz';
+  renderPergunta();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function renderPergunta() {
+  if (quizIdx >= perguntas.length) { showResultado(); return; }
+  respondido = false;
+  const p = perguntas[quizIdx];
+  const pct = (quizIdx / perguntas.length) * 100;
+  document.getElementById('quiz-prog').style.width = pct + '%';
+  document.getElementById('quiz-prog-label').textContent = `Pergunta ${quizIdx + 1} de ${perguntas.length}`;
+
+  const opts = p.opts.map((o, i) => `
+    <button class="opt-btn" onclick="responder(${i})" id="opt-${i}">${String.fromCharCode(65+i)}) ${o}</button>
+  `).join('');
+
+  document.getElementById('quiz-container').innerHTML = `
+    <div class="quiz-card">
+      <div class="quiz-q"><span class="quiz-num">${quizIdx+1}</span>${p.q}</div>
+      ${opts}
+      <div class="feedback-box" id="quiz-feedback"></div>
+      <div class="text-end mt-3">
+        <button class="btn-next" id="btn-proximo" onclick="proximaPergunta()" disabled>
+          ${quizIdx < perguntas.length - 1 ? 'Próxima →' : 'Ver Resultado 🏆'}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function responder(escolha) {
+  if (respondido) return;
+  respondido = true;
+  const p = perguntas[quizIdx];
+  const opts = document.querySelectorAll('.opt-btn');
+  opts.forEach(b => b.disabled = true);
+  opts[escolha].classList.add(escolha === p.correta ? 'correta' : 'errada');
+  opts[p.correta].classList.add('correta');
+  if (escolha === p.correta) acertos++;
+  const fb = document.getElementById('quiz-feedback');
+  fb.classList.add('show');
+  if (escolha === p.correta) {
+    fb.className = 'feedback-box show ok';
+    fb.innerHTML = `✅ Correto! ${p.explicacao}`;
+  } else {
+    fb.className = 'feedback-box show nok';
+    fb.innerHTML = `❌ Não foi dessa vez. ${p.explicacao}`;
+  }
+  document.getElementById('btn-proximo').disabled = false;
+}
+
+function proximaPergunta() { quizIdx++; renderPergunta(); window.scrollTo({top:0,behavior:'smooth'}); }
+
+function showResultado() {
+  document.getElementById('quiz-container').innerHTML = '';
+  document.getElementById('quiz-prog').style.width = '100%';
+  document.getElementById('quiz-prog-label').textContent = 'Concluído!';
+  const res = document.getElementById('resultado');
+  document.getElementById('score-val').textContent = acertos;
+  const pct = acertos / perguntas.length;
+  let msg = '';
+  if (pct === 1) msg = '🌟 Perfeito! Você é um verdadeiro guardião dos ecossistemas!';
+  else if (pct >= 0.8) msg = '🎉 Excelente! Você aprendeu muito sobre os ecossistemas!';
+  else if (pct >= 0.6) msg = '👍 Bom trabalho! Vale revisar alguns pontos e tentar de novo!';
+  else if (pct >= 0.4) msg = '📖 Continue estudando! Reveja a aula e tente outra vez.';
+  else msg = '💪 Não desanime! Revise o conteúdo com calma, você vai melhorar!';
+  document.getElementById('score-msg').textContent = msg;
+  res.classList.add('show');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function restartQuiz() { startQuiz(); }
+
+// init
+updateProgress();
+</script>
 </body>
 </html>
